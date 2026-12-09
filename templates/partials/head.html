@@ -1,0 +1,29 @@
+{%- if page -%}
+  {%- set title = page.title ~ " · " ~ config.title -%}
+  {%- set description = (page.description or page.summary or config.description) | striptags -%}
+{%- elif section and section.path != "/" -%}
+  {%- set title = section.title ~ " · " ~ config.title -%}
+  {%- set description = section.description or config.description -%}
+{%- else -%}
+  {%- set title = "In Memory of " ~ config.title -%}
+  {%- set description = config.description -%}
+{%- endif -%}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description | truncate(length=160) }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description | truncate(length=160) }}">
+  <link rel="canonical" href="{{ current_url or config.base_url }}">
+
+  {# Blocking on purpose: sets data-bs-theme before first paint so there's no flash. #}
+  <script src="{{ get_url(path='js/theme.js', cachebust=true) }}"></script>
+
+  <link rel="preload" href="/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
+
+  {# Bootstrap 6 ships as an ES module; site.js imports it. #}
+  <script type="module" src="{{ get_url(path='js/site.js', cachebust=true) }}"></script>
+</head>

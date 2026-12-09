@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{#- Photo gallery from [[extra.photos]]. `file` is a path under /static (e.g. /images/gallery/x.jpg);
+    a missing file falls back to the placeholder. -#}
+{% block content %}
+<div class="container py-5">
+  <header class="mb-4">
+    <h1 class="fs-4xl fw-bold">{{ page.title }}</h1>
+    {%- if page.description %}<p class="fs-lg fg-2 mb-0">{{ page.description }}</p>{% endif %}
+  </header>
+
+  {%- if page.content %}<div class="post-content mb-4">{{ page.content | safe }}</div>{% endif %}
+
+  <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-4 g-4">
+    {% for photo in page.extra.photos %}
+    {%- set src = photo?.file or config.extra.placeholder %}
+    <figure class="col mb-0">
+      <a class="d-block gallery-item rounded-7 overflow-hidden" href="{{ src }}"
+         data-bs-toggle="dialog" data-bs-target="#lightbox" data-lightbox>
+        <img class="d-block w-100 h-auto ratio-16x9 object-fit-cover" src="{{ src }}"
+             alt="{{ photo.title }}" loading="lazy" decoding="async">
+      </a>
+      <figcaption class="mt-2">
+        <span class="fw-semibold">{{ photo.title }}</span>
+        {%- if photo?.year %}<span class="fs-sm fg-3 ms-1">{{ photo.year }}</span>{% endif %}
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</div>
+
+{% include "partials/lightbox.html" %}
+{% endblock content %}

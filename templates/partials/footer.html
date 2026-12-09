@@ -1,0 +1,13 @@
+<footer class="py-4 mt-5">
+  <div class="footer-row container d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <span class="fs-sm fg-2">
+      <svg class="bi text-primary" aria-hidden="true"><use href="#heart"></use></svg>
+      In loving memory of {{ config.title }}
+    </span>
+    <ul class="nav">
+      {% for item in config.extra.menu %}
+      <li class="nav-item"><a class="nav-link fs-sm" href="{{ item.link }}">{{ item.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</footer>

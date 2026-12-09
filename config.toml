@@ -1,0 +1,24 @@
+base_url = "https://ron-herens.github.io"
+title = "Ron Herens"
+description = "Son, brother, friend, firefighter. Forever remembered."
+author = "Friends of Ron Herens"
+default_language = "en"
+
+compile_sass = true
+build_search_index = false
+
+[markdown]
+lazy_async_image = true
+smart_punctuation = true
+
+[extra]
+# Placeholder used anywhere a real photo hasn't been added yet.
+placeholder = "/images/placeholder.svg"
+menu = [
+  { name = "About", link = "/about/" },
+  { name = "Timeline", link = "/timeline/" },
+  { name = "Gallery", link = "/gallery/" },
+  { name = "Quotes", link = "/quotes/" },
+  { name = "Marietta FD", link = "/marietta-fire/" },
+  { name = "LAFD", link = "/lafd/" },
+]

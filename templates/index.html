@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block body_class %}home{% endblock %}
+
+{% block content %}
+<section class="hero hero-full">
+  <img class="hero-img" src="{{ section.extra.image }}" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="card card-translucent hero-panel text-center mx-auto p-4 md:p-5">
+      <div class="hero-portrait mx-auto mb-3">
+        <img src="{{ section.extra.portrait }}" alt="Portrait of {{ config.title }}" width="160" height="160">
+      </div>
+      <h1 class="fs-5xl fw-bold mb-1">{{ config.title }}</h1>
+      <p class="fs-lg fg-2 mb-2">{{ section.extra.dates }}</p>
+      <p class="mb-0">{{ config.description }}</p>
+    </div>
+  </div>
+</section>
+
+<div class="container d-flex flex-column gap-4 mt-5">
+  <section class="card p-4 md:p-5 post-content text-center mx-auto home-intro">
+    {{ section.content | safe }}
+  </section>
+
+  <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-3 g-3">
+    {% for item in config.extra.menu %}
+    {%- set p = get_page(path=(item.link | replace(from="/", to="")) ~ "/index.md") %}
+    <div class="col">
+      <a class="card h-100 p-4 link-tile" href="{{ item.link }}">
+        <span class="fs-xl fw-semibold">{{ p.title }}</span>
+        {%- if p.description %}<span class="fs-sm fg-2 mt-1">{{ p.description }}</span>{% endif %}
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock content %}

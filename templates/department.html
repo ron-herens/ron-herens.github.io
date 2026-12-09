@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{#- Fire department page: hero photo, quick facts sidebar, markdown body. -#}
+{% block content %}
+<section class="hero">
+  <img class="hero-img" src="{{ page.extra.image or config.extra.placeholder }}" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="card card-translucent hero-panel p-4">
+      <h1 class="fs-4xl fw-bold mb-1">{{ page.title }}</h1>
+      {%- if page.description %}<p class="fs-lg fg-2 mb-0">{{ page.description }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="container py-5">
+  <div class="row g-5">
+    <article class="col-12 lg:col-8 post-content">{{ page.content | safe }}</article>
+    {%- if page.extra?.facts %}
+    <aside class="col-12 lg:col-4">
+      <div class="card p-4">
+        <h2 class="fs-lg fw-semibold d-flex align-items-center gap-2 mb-3">
+          <svg class="bi text-primary" aria-hidden="true"><use href="#fire"></use></svg> At a glance
+        </h2>
+        <dl class="mb-0">
+          {% for f in page.extra.facts %}
+          <dt class="fs-sm fg-3 fw-normal">{{ f.label }}</dt>
+          <dd class="mb-3">{{ f.value }}</dd>
+          {% endfor %}
+        </dl>
+        {%- if page.extra?.link %}
+        <a class="btn-outline theme-primary mt-2" href="{{ page.extra.link }}" rel="noopener">Visit department website</a>
+        {%- endif %}
+      </div>
+    </aside>
+    {%- endif %}
+  </div>
+</div>
+{% endblock content %}

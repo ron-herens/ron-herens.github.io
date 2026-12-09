@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{#- Vertical timeline, from [[extra.events]] in the page's front matter. -#}
+{% block content %}
+<div class="container py-5">
+  <header class="mb-5">
+    <h1 class="fs-4xl fw-bold">{{ page.title }}</h1>
+    {%- if page.description %}<p class="fs-lg fg-2 mb-0">{{ page.description }}</p>{% endif %}
+  </header>
+
+  {%- if page.content %}<div class="post-content mb-5">{{ page.content | safe }}</div>{% endif %}
+
+  <ol class="timeline list-unstyled">
+    {% for e in page.extra.events %}
+    <li class="timeline-item">
+      <span class="timeline-dot" aria-hidden="true"></span>
+      <div class="card p-4">
+        <div class="fs-sm fw-semibold text-primary">{{ e.date }}</div>
+        <h2 class="fs-xl fw-semibold mt-1 mb-2">{{ e.title }}</h2>
+        {%- if e?.image %}
+        <img class="d-block w-100 h-auto rounded-5 mb-3 ratio-16x9 object-fit-cover" src="{{ e.image }}"
+             alt="{{ e.title }}" loading="lazy" decoding="async">
+        {%- endif %}
+        <p class="mb-0 fg-2">{{ e.text }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endblock content %}

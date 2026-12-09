@@ -1,0 +1,336 @@
+// Site styles. Everything else comes from Bootstrap 6.
+// Bootstrap puts its CSS in @layer blocks, so these unlayered rules win without !important.
+
+// Brand colour per theme: warm gold on dark, fire-engine red on light.
+$brand-dark: #f2b84b
+$brand-light: #b3261e
+@font-face
+  font-family: "Lexend"
+  src: url("/fonts/lexend.woff2") format("woff2")
+  font-weight: 100 900
+  font-display: swap
+
+// ---------------------------------------------------------------- tokens
+
+:root
+  --nav-h: 3.5rem
+  --glass: color-mix(in oklch, var(--bs-bg-body) 65%, transparent)
+  --glass-blur: blur(16px) saturate(180%)
+
+  --bs-body-font-family: "Lexend", system-ui, sans-serif
+
+  // Pure black page in dark mode (Bootstrap's default is a near-black grey). Glass tints mix
+  // from this too, so frosted panels go black-tinted as well.
+  --bs-bg-body: light-dark(var(--bs-white), #000)
+
+  // --brand drives Bootstrap's "primary" theme (buttons, links, focus rings, progress bars).
+  --brand: light-dark(#{$brand-light}, #{$brand-dark})
+  --bs-primary-base: var(--brand)
+  --bs-primary-bg: var(--brand)
+  --bs-primary-contrast: light-dark(#fff, #000)
+  --bs-primary-fg: var(--brand)
+  --bs-primary-fg-emphasis: light-dark(color-mix(in oklch, #{$brand-light} 75%, #000), color-mix(in oklch, #{$brand-dark} 60%, #fff))
+  --bs-primary-border: color-mix(in oklch, var(--brand) 60%, transparent)
+  --bs-primary-bg-subtle: color-mix(in oklch, var(--brand) 15%, var(--bs-bg-body))
+  --bs-primary-bg-muted: color-mix(in oklch, var(--brand) 30%, var(--bs-bg-body))
+  --bs-primary-focus-ring: color-mix(in oklch, var(--brand) 50%, transparent)
+  --bs-link-color: var(--bs-primary-fg)
+  --bs-link-hover-color: var(--bs-primary-fg-emphasis)
+  --bs-link-decoration: none
+
+::selection
+  background: color-mix(in oklch, var(--brand) 35%, transparent)
+
+// Fixed navbar sits over the page; heroes slide up underneath it.
+body
+  padding-top: var(--nav-h)
+
+.navbar
+  --bs-navbar-min-height: var(--nav-h)
+  --bs-navbar-padding-y: 0
+  --bs-navbar-brand-font-size: 1.5rem
+  --bs-navbar-active-color: var(--bs-primary-fg)
+
+// Collapsed (phone) menu: drops down under the navbar, full width but only as tall as its links.
+// Same container query Bootstrap uses for .lg:navbar-expand.
+@container (width < 992px)
+  // Phones: the name sits dead centre of the bar, between the hamburger and the theme button.
+  .navbar > .container
+    position: relative
+
+  .navbar-brand
+    position: absolute
+    left: 50%
+    translate: -50% 0
+    margin: 0
+
+  .nav-drawer
+    --bs-drawer-height: auto
+    inset: calc(var(--nav-h) + .5rem) .75rem auto
+    border-radius: var(--bs-radius-7)
+
+    .drawer-header
+      padding-block: .5rem
+      padding-inline: 1rem .5rem
+
+    .drawer-body
+      padding: 0 .5rem .75rem
+
+    // Each .nav-item is a flex row in Bootstrap 6 and the link shrinks to its text, so centre
+    // the link inside its row.
+    .navbar-nav
+      width: 100%
+      margin-inline: 0
+
+    .nav-item
+      justify-content: center
+
+    .nav-link
+      padding-block: .625rem
+      font-size: var(--bs-font-size-xl, 1.25rem)
+      font-weight: 500
+
+// Bootstrap Icons sprite (<svg class="bi"><use href="#…">). Bootstrap 6 only sizes .bi inside
+// .icon-link, and an unsized inline SVG falls back to 300×150px.
+.bi
+  width: 1em
+  height: 1em
+  flex-shrink: 0
+  fill: currentColor
+  vertical-align: -.125em
+
+// Frosted glass for small controls. .glass keeps the element's own shape (e.g. the
+// rounded-square .btn-icon); .glass-pill also rounds it fully, for chips over photos.
+.glass,
+.glass-pill
+  background: var(--glass)
+  backdrop-filter: var(--glass-blur)
+
+.glass-pill
+  border-radius: var(--bs-radius-pill, 50rem)
+
+// No outlines on photo cards or frosted-glass cards (home panels, hero titles, photo captions);
+// plain content cards (TED/Movies/Books lists, quotes, spec sheets) keep Bootstrap's border.
+.card:is(.photo-card, .card-translucent)
+  --bs-card-border-width: 0
+
+// ---------------------------------------------------------------- hero
+
+.hero
+  position: relative
+  isolation: isolate
+  display: flex
+  align-items: flex-end
+  min-height: min(60vh, 32rem)
+  margin-top: calc(-1 * var(--nav-h))
+  padding: calc(var(--nav-h) + 2rem) 0 2rem
+
+  .hero-img
+    position: absolute
+    inset: 0
+    z-index: -1
+    width: 100%
+    height: 100%
+    object-fit: cover
+
+.hero-full
+  min-height: 100svh
+  align-items: center
+
+.hero-panel
+  max-width: 34rem
+
+// Home hero: dim the background photo so the frosted panel reads.
+.home .hero-img
+  filter: brightness(.6)
+
+.hero-portrait img
+  width: 10rem
+  height: 10rem
+  object-fit: cover
+  border-radius: 50%
+  border: 3px solid var(--brand)
+
+.home-intro
+  max-width: 48rem
+
+.page-hero-img
+  max-height: 28rem
+
+// Footer matches the navbar's frosted glass (Bootstrap's .navbar-translucent recipe).
+footer
+  background-color: color-mix(in oklch, var(--bs-bg-body) 80%, transparent)
+  backdrop-filter: blur(5px) saturate(180%)
+
+// Phones: copyright, page links and social icons each get their own centred row.
+@media (max-width: 767.98px)
+  .footer-row
+    flex-direction: column
+
+    .nav
+      justify-content: center
+
+// ---------------------------------------------------------------- cards & gallery
+
+.photo-card,
+.gallery-item
+  color: inherit
+
+  img
+    transition: transform .5s var(--bs-transition-timing, ease)
+
+  &:hover img,
+  &:focus-visible img
+    transform: scale(1.05)
+
+.photo-card .card-img-overlay > .card
+  transition: background-color .2s
+
+.gallery-item
+  cursor: zoom-in
+  isolation: isolate
+
+// Quotes page: a large brand-coloured opening mark instead of a side rule.
+.quote-card blockquote::before
+  content: "“"
+  display: block
+  height: 2rem
+  font-size: 3.5rem
+  line-height: 1
+  color: var(--brand)
+
+// ---------------------------------------------------------------- timeline
+
+.timeline
+  --line: 2px
+  --dot: 1rem
+  position: relative
+  max-width: 48rem
+  margin: 0 auto
+  padding-left: 2rem
+
+  &::before
+    content: ""
+    position: absolute
+    top: 0
+    bottom: 0
+    left: calc(var(--dot) / 2 - var(--line) / 2)
+    width: var(--line)
+    background: var(--bs-primary-border)
+
+.timeline-item
+  position: relative
+
+  & + &
+    margin-top: 2rem
+
+.timeline-dot
+  position: absolute
+  top: 1.75rem
+  left: -2rem
+  width: var(--dot)
+  height: var(--dot)
+  border-radius: 50%
+  background: var(--brand)
+  box-shadow: 0 0 0 4px var(--bs-bg-body)
+
+// ---------------------------------------------------------------- lightbox
+
+.lightbox
+  --bs-dialog-bg: color-mix(in oklch, var(--bs-bg-body) 55%, transparent)
+  align-items: center
+  justify-content: center
+  backdrop-filter: blur(24px) saturate(180%)
+
+  .lightbox-img
+    max-width: calc(100% - 2rem)
+    max-height: calc(100% - 7rem)
+    object-fit: contain
+    border-radius: var(--bs-radius-5)
+    box-shadow: var(--bs-box-shadow-xl)
+    user-select: none
+
+  .glass-pill
+    position: absolute
+
+  .btn-icon.glass-pill
+    width: 3rem
+    height: 3rem
+
+  .lightbox-close
+    top: 1rem
+    right: 1rem
+
+  .lightbox-prev,
+  .lightbox-next
+    top: 50%
+    translate: 0 -50%
+
+  .lightbox-prev
+    left: 1rem
+
+  .lightbox-next
+    right: 1rem
+
+  .lightbox-counter
+    bottom: 1rem
+    left: 50%
+    translate: -50% 0
+    padding: .25rem .875rem
+    font-variant-numeric: tabular-nums
+
+.post-content
+  line-height: 1.7
+  // Long URLs (VAPE sources, PCPartPicker links…) wrap instead of pushing the page sideways.
+  overflow-wrap: break-word
+
+  img,
+  video
+    display: block
+    max-width: 100%
+    height: auto
+    margin: 1.5rem auto
+    border-radius: var(--bs-radius-5)
+
+  iframe
+    display: block
+    width: 100%
+    margin-block: 1.5rem
+    border: 0
+    border-radius: var(--bs-radius-5)
+
+  [data-lightbox] img
+    cursor: zoom-in
+
+  .photo-grid
+    margin-block: 1.5rem
+
+    img
+      margin: 0
+      border-radius: 0
+
+  pre
+    padding: 1rem
+    border-radius: var(--bs-radius-5)
+    background: var(--bs-bg-2)
+    overflow-x: auto
+
+  blockquote
+    padding-left: 1rem
+    border-left: 4px solid var(--bs-primary-fg)
+    color: var(--bs-fg-2)
+    font-style: italic
+
+// Home link tiles: quiet cards that pick up the brand colour on hover/focus.
+.link-tile
+  display: flex
+  flex-direction: column
+  align-items: flex-start
+  color: var(--bs-fg-body)
+  text-decoration: none
+  transition: color .15s, box-shadow .15s
+
+  &:hover,
+  &:focus-visible
+    color: var(--brand)
+    box-shadow: inset 0 0 0 2px var(--brand)
